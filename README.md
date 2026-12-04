@@ -1,48 +1,35 @@
 # Sum up 3 December 2026's world news in one image
 
 Entry for the make.fun bounty
-[`news-image-20261203`](https://make.fun/bounty/news-image-20261203)
-($100 prize pool, 50 paid places; ends 2026-12-05 00:00 UTC).
+[`news-image-20261203`](https://make.fun/bounty/news-image-20261203).
 
-## What it does
+## How it works
 
-`main.py` draws a single 1024×1024 PNG summarising six world-news stories
-from 3 December 2026 and writes it to `output/entry.png`. It is fully
-offline and deterministic: no network access, no current time, no
-randomness — two runs produce a byte-identical file.
-
-## Run
+- `assets/entry.png` is the entry: a 1024×1024 PNG (about 115 KB).
+- `main.py` copies it to `/output/entry.png` with mode 0644. Standard
+  library only, no network, so two runs write the same bytes.
+- `render.py` draws the image with Pillow and DejaVu fonts. It is run once
+  before committing; the grader never runs it.
 
 ```bash
-python3 main.py
-# Wrote output/entry.png (1024x1024, ...)
+python3 main.py      # writes /output/entry.png
+python3 render.py    # optional: re-draw assets/entry.png (needs Pillow)
 ```
 
-Requires Python 3.13 and Pillow (`pip install pillow`). Uses only the
-DejaVu fonts shipped with most Linux systems.
+## The stories (3 December 2026)
 
-## The six stories (headlines as reported on 3 December 2026)
+Lead: Oil tanker explodes after hitting a sea mine in the Strait of Hormuz;
+Iran's IRGC says it was leaving by a route it calls unauthorised (Reuters).
 
-1. **Middle East** — Tanker explodes after hitting a sea mine in the Strait
-   of Hormuz. *Source: Reuters*
-2. **Ukraine** — Russian strike hits a Kyiv shopping centre, killing at
-   least four. *Source: Kyiv Mayor Vitali Klitschko / AP*
-3. **Nepal** — Nepal declares nearly 4,000 flood missing legally dead.
-   *Source: Nepal Disaster Authority / AP*
-4. **Europe** — Germany summons Russia's ambassador over Kyiv embassy
-   damage. *Source: Reuters*
-5. **Gaza** — Up to 500 troops could deploy to Gaza within 60 days, US
-   general says. *Source: AP / Reuters*
-6. **Venezuela** — Venezuela's Edmundo Gonzalez to return from exile after
-   two years. *Source: AP*
+1. Ukraine: Russian strike on a Kyiv shopping centre kills at least four (BBC, Reuters).
+2. Diplomacy: Germany summons Russia's ambassador after its Kyiv embassy is damaged (Reuters).
+3. Nepal: nearly 4,000 missing after August's floods confirmed dead; toll 5,366 (BBC).
+4. Climate: WMO says this El Niño is the strongest since records began in the 1950s (WMO, BBC).
+5. Defence: Denmark to sign a nuclear-deterrence pact with France (Reuters).
 
-Cross-checked against:
-
-- Just Security, *Early Edition: December 3, 2026* —
-  https://www.justsecurity.org/166729/early-edition-december-3-2026/
-- AP world headlines, 3 December 2026 (via WDBO/AP wire)
-- WP/NEWS, *World News Today, 3 Dec 2026* (morning and evening editions)
+Cross-checked against Just Security, *Early Edition: December 3, 2026*:
+https://www.justsecurity.org/166729/early-edition-december-3-2026/
 
 ## License
 
-MIT — see `LICENSE`.
+MIT, see `LICENSE`.
